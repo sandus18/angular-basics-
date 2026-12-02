@@ -1,0 +1,47 @@
+<div class="conntainer my-5">
+    <p>Login Date (unformated) :{{todayDate}} </p>
+    <p>Login Date (Formated) : {{todayDate | date : 'short'}} </p>
+    <h1>All Users</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Sl.No</th>
+                <th>username</th>
+                <th>Email</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(user of allUsers | async; track $index; let i=$index){
+            <tr>
+                <td>{{i+1}}</td>
+                <td>{{user.name}}</td>
+                <td>{{user.email}}</td>
+                <td>{{user.address.street}},{{user.address.city}},{{user.address.zipcode}}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    <h1>All Todos</h1>
+     <table class="table">
+        <thead>
+            <tr>
+                <!-- <th>User ID</th> -->
+                <th>ID</th>
+                <th>Title</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(todo of allTodos(); track $index){
+            <tr>
+                <!-- <td>{{todo.userId}}</td> -->
+                <td>{{todo.id}}</td>
+                <td>{{todo.title}}</td>
+                <td>{{todo.completed?'Completed':'Incomplete'}}</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
